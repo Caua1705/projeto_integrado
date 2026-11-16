@@ -31,3 +31,13 @@ class LoginEntrada(BaseModel):
 class TokenResposta(BaseModel):
     access_token: str
     token_type: str = "bearer"
+
+
+class UsuarioAtualizar(BaseModel):
+    nome: str | None = None
+    telefone: str | None = None
+    email: EmailStr | None = None
+
+
+class DesativarConta(BaseModel):
+    senha: str

@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta, timezone
 
-from jose import jwt
+from jose import JWTError, jwt
 from passlib.context import CryptContext
 
 from app.config import settings
@@ -25,5 +25,8 @@ def criar_token(usuario_id):
 
 
 def ler_token(token):
-    dados = jwt.decode(token, settings.SECRET_KEY, algorithms=["HS256"])
+    try:
+        dados = jwt.decode(token, settings.SECRET_KEY, algorithms=["HS256"])
+    except JWTError:
+        return None
     return int(dados["sub"])

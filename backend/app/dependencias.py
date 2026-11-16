@@ -13,6 +13,10 @@ def usuario_logado(
 ):
     token = authorization.replace("Bearer ", "")
     usuario_id = ler_token(token)
+
+    if usuario_id is None:
+        raise HTTPException(status_code=401, detail="Não autorizado")
+
     usuario = usuario_repositorio.buscar_por_id(db, usuario_id)
 
     if not usuario:

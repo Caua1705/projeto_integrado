@@ -4,8 +4,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import Base, engine
+from app.models.livro import Livro
 from app.models.usuario import Usuario
 from app.routers.auth import router as auth_router
+from app.routers.livro import router as livro_router
 
 
 @asynccontextmanager
@@ -26,6 +28,7 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+app.include_router(livro_router)
 
 
 @app.get("/health")
