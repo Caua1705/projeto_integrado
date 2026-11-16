@@ -1,4 +1,5 @@
 import api from "../utils/axios";
+import { tokenStore } from "../utils/session.js";
 
 const digitos = (valor = "") => valor.replace(/\D/g, "");
 
@@ -13,51 +14,45 @@ export const rotuloPerfil = (valor) =>
 
 // ---------- O próprio usuário ----------
 
-// Envia só os campos que mudaram em relação ao cadastro atual
-function alterados(valores, original) {
+// A API aceita nome, telefone e e-mail. Só vão os campos que mudaram.
+export async function atualizarMeusDados(valores, original) {
   const dados = {
     nome: valores.nome.trim().replace(/\s+/g, " "),
-    cpf: digitos(valores.cpf),
     telefone: digitos(valores.telefone),
     email: valores.email.trim(),
   };
-  if (valores.perfil) dados.perfil = valores.perfil;
-  if (!original) return dados;
-  return Object.fromEntries(
+  const alterados = Object.fromEntries(
     Object.entries(dados).filter(([campo, valor]) => valor !== (original[campo] ?? "")),
   );
-}
-
-export async function atualizarMeusDados(valores, original) {
-  const response = await api.patch("/usuarios/eu", alterados(valores, original));
+  const response = await api.put("/usuarios/eu", alterados);
   return response.data;
 }
 
-export async function trocarMinhaSenha(senhaAtual, novaSenha) {
-  await api.patch("/usuarios/eu", { senha: novaSenha, senha_atual: senhaAtual });
-}
-
+// A API responde 401 tanto para senha errada quanto para sessão expirada.
+// O 401 é tratado aqui para que a senha errada não derrube a sessão.
 export async function desativarMinhaConta(senha) {
-  await api.post("/usuarios/eu/desativar", { senha });
+  const response = await api.post(
+    "/usuarios/eu/desativar",
+    { senha },
+    { validateStatus: (status) => (status >= 200 && status < 300) || status === 401 },
+  );
+  if (response.status !== 401) return;
+  if (!String(response.data?.detail || "").toLowerCase().includes("senha")) {
+    tokenStore.clear("expired");
+  }
+  throw Object.assign(new Error("SENHA_INVALIDA"), {
+    response: { status: 401, data: { detail: "Senha incorreta." } },
+  });
 }
 
 // ---------- Administração ----------
 
-export async function listarUsuarios(filtros = {}, signal) {
-  const params = Object.fromEntries(Object.entries(filtros).filter(([, valor]) => valor !== ""));
-  const response = await api.get("/usuarios", { params, signal });
-  return response.data;
-}
-
-export async function salvarUsuario(id, valores, original) {
-  const dados = alterados(valores, id ? original : null);
-  if (valores.senha) dados.senha = valores.senha;
-  const response = id ? await api.patch(`/usuarios/${id}`, dados) : await api.post("/usuarios", dados);
-  return response.data;
-}
-
-export async function definirUsuarioAtivo(id, ativo) {
-  const response = await api.patch(`/usuarios/${id}`, { ativo });
+// Com texto, usa a pesquisa da API (nome ou e-mail); sem texto, lista todos.
+export async function listarUsuarios(texto = "", signal) {
+  const termo = texto.trim();
+  const response = termo
+    ? await api.get("/usuarios/pesquisar", { params: { texto: termo }, signal })
+    : await api.get("/usuarios", { signal });
   return response.data;
 }
 

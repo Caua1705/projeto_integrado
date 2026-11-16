@@ -1,12 +1,5 @@
 import api from "../utils/axios";
 
-// RN006: origem do livro, validada pelo administrador no cadastro
-export const ORIGENS = [
-  { valor: "DOMINIO_PUBLICO", rotulo: "Domínio público" },
-  { valor: "LICENCA_ABERTA", rotulo: "Licença aberta" },
-  { valor: "AUTORIZACAO_DO_AUTOR", rotulo: "Autorização do detentor dos direitos" },
-];
-
 export async function listarLivros(signal) {
   const response = await api.get("/livros", { signal });
   return response.data;
@@ -19,12 +12,16 @@ export async function cadastrarLivro(valores) {
   dados.append("titulo", valores.titulo.trim());
   dados.append("autor", valores.autor.trim());
   dados.append("area_conhecimento", valores.area_conhecimento.trim());
-  dados.append("origem", valores.origem);
   dados.append("editora", valores.editora.trim());
-  if (String(valores.ano_publicacao).trim()) {
-    dados.append("ano_publicacao", String(valores.ano_publicacao).trim());
-  }
-  dados.append("arquivo", valores.arquivo);
+  dados.append("ano_publicacao", String(valores.ano_publicacao).trim());
+  // A API confere o tipo do arquivo; alguns sistemas não informam o tipo de um .pdf
+  const { arquivo } = valores;
+  dados.append(
+    "arquivo",
+    arquivo.type === "application/pdf"
+      ? arquivo
+      : new File([arquivo], arquivo.name, { type: "application/pdf" }),
+  );
   const response = await api.post("/livros", dados, { timeout: 0 });
   return response.data;
 }

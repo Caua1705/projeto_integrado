@@ -21,9 +21,3 @@ export function mensagemDeErro(error, padrao = "Não foi possível concluir a op
   if (error.response.status === 413) return "O arquivo deve ter no máximo 50 MB.";
   return padrao;
 }
-
-export function formatarTamanho(bytes) {
-  if (!bytes) return "—";
-  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1).replace(".", ",")} MB`;
-}

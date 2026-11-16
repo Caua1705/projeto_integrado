@@ -3,8 +3,8 @@ import { Plus } from "lucide-react";
 import AppLayout from "../components/AppLayout";
 import Campo from "../components/Campo";
 import Modal from "../components/Modal";
-import { ORIGENS, cadastrarLivro, listarLivros } from "../services/livros";
-import { formatarTamanho, mensagemDeErro } from "../utils/erros";
+import { cadastrarLivro, listarLivros } from "../services/livros";
+import { mensagemDeErro } from "../utils/erros";
 
 const TAMANHO_MAXIMO = 50 * 1024 * 1024; // RN008
 
@@ -14,7 +14,6 @@ const livroVazio = {
   area_conhecimento: "",
   editora: "",
   ano_publicacao: "",
-  origem: "",
   arquivo: null,
 };
 
@@ -116,7 +115,6 @@ export default function AdminLivros() {
                   <th>Área</th>
                   <th>Editora</th>
                   <th>Ano</th>
-                  <th>Arquivo</th>
                 </tr>
               </thead>
               <tbody>
@@ -129,7 +127,6 @@ export default function AdminLivros() {
                     <td><span className="app-chip">{livro.area_conhecimento}</span></td>
                     <td>{livro.editora || "—"}</td>
                     <td>{livro.ano_publicacao || "—"}</td>
-                    <td>{formatarTamanho(livro.arquivo_tamanho)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -145,17 +142,8 @@ export default function AdminLivros() {
               <Campo rotulo="Título" largo required value={novo.titulo} onChange={mudar("titulo")} />
               <Campo rotulo="Autor" required value={novo.autor} onChange={mudar("autor")} />
               <Campo rotulo="Área de conhecimento" required placeholder="Ex.: Literatura" value={novo.area_conhecimento} onChange={mudar("area_conhecimento")} />
-              <Campo rotulo="Editora" value={novo.editora} onChange={mudar("editora")} />
-              <Campo rotulo="Ano de publicação" type="number" min="1" max={new Date().getFullYear()} value={novo.ano_publicacao} onChange={mudar("ano_publicacao")} />
-              <Campo
-                rotulo="Origem do livro"
-                largo
-                required
-                value={novo.origem}
-                onChange={mudar("origem")}
-                opcoes={[{ valor: "", rotulo: "Selecione a origem" }, ...ORIGENS]}
-                dica="Só podem entrar no acervo livros em domínio público, com licença aberta ou com autorização do detentor dos direitos."
-              />
+              <Campo rotulo="Editora" required value={novo.editora} onChange={mudar("editora")} />
+              <Campo rotulo="Ano de publicação" required type="number" min="1" max={new Date().getFullYear()} value={novo.ano_publicacao} onChange={mudar("ano_publicacao")} />
               <Campo
                 rotulo="Arquivo do livro (PDF)"
                 largo

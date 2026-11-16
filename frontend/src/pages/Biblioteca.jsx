@@ -32,14 +32,14 @@ export default function Biblioteca() {
 
         <section className="app-card">
           <h2>Minha conta</h2>
-          <p>Atualize seus dados, troque a senha ou desative a sua conta.</p>
+          <p>Atualize seus dados ou desative a sua conta.</p>
           <Link to="/conta" className="app-button app-button-ghost">Abrir minha conta</Link>
         </section>
 
         {admin && (
           <section className="app-card">
             <h2>Usuários</h2>
-            <p>Cadastre, pesquise, edite, desative e exclua usuários da biblioteca.</p>
+            <p>Pesquise e exclua usuários da biblioteca.</p>
             <Link to="/admin/usuarios" className="app-button app-button-ghost">Gerenciar usuários</Link>
           </section>
         )}
