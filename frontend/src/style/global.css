@@ -1,4 +1,4 @@
-:where(.readflow-home, .readflow-login) {
+:where(.readflow-home, .readflow-login, .readflow-app, .app-modal-backdrop) {
   --home-background: #090909;
   --home-surface: #171717;
   --home-elevated: #222222;

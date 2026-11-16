@@ -5,8 +5,12 @@ export function readUser(data) {
     throw new Error("INVALID_USER_RESPONSE");
 
   return Object.freeze({
+    id: data.id,
     perfil: data.perfil,
     nome: typeof data.nome === "string" ? data.nome : "",
+    email: typeof data.email === "string" ? data.email : "",
+    cpf: typeof data.cpf === "string" ? data.cpf : "",
+    telefone: typeof data.telefone === "string" ? data.telefone : "",
   });
 }
 
@@ -40,7 +44,7 @@ export function authErrorMessage(error) {
   if (error.response.status === 401)
     return "E-mail ou senha inválidos, ou sessão expirada. Entre novamente.";
   if (error.response.status === 403)
-    return "O serviço não permitiu o acesso a esta conta.";
+    return "Esta conta está desativada. Procure um administrador para reativá-la.";
   if (error.response.status === 422)
     return "Confira seu e-mail e senha e tente novamente.";
   return "O serviço de autenticação está indisponível. Tente novamente mais tarde.";

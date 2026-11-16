@@ -1,0 +1,17 @@
+# Produção: acrescenta o frontend (build estático servido por nginx) ao compose base.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# No .env, ajuste VITE_API_URL, CORS_ORIGINS e FRONTEND_URL para os endereços públicos.
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_HOST_PORT:-8080}:80"
+    depends_on:
+      - backend
