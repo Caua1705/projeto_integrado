@@ -35,6 +35,7 @@ export function AuthProvider({ children }) {
         login: session.login,
         logout: session.logout,
         retry: session.retry,
+        updateUser: session.updateUser,
       }}
     >
       {children}

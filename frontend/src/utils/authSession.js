@@ -57,6 +57,10 @@ export function createAuthSession({ store, loginRequest, userRequest }) {
       unsubscribeStore = null;
     },
     retry: restore,
+    // Atualiza os dados exibidos depois que o usuário edita o próprio cadastro
+    updateUser(data) {
+      if (snapshot.status === "authenticated") publish({ ...snapshot, user: readUser(data) });
+    },
     logout() { generation++; controller?.abort(); store.clear("logout"); anonymous("logout"); },
     async login(credentials, signal) {
       store.clear("replaced");
