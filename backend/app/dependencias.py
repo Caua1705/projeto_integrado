@@ -1,4 +1,5 @@
-from fastapi import Depends, Header, HTTPException
+from fastapi import Depends, HTTPException
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -6,13 +7,17 @@ from app.models.usuario import Perfil, Usuario
 from app.repositories import usuario as usuario_repositorio
 from app.seguranca import ler_token
 
+bearer = HTTPBearer(auto_error=False)
+
 
 def usuario_logado(
-    authorization: str = Header(default=""),
+    credenciais: HTTPAuthorizationCredentials | None = Depends(bearer),
     db: Session = Depends(get_db),
 ):
-    token = authorization.replace("Bearer ", "")
-    usuario_id = ler_token(token)
+    if credenciais is None:
+        raise HTTPException(status_code=401, detail="Não autorizado")
+
+    usuario_id = ler_token(credenciais.credentials)
 
     if usuario_id is None:
         raise HTTPException(status_code=401, detail="Não autorizado")
