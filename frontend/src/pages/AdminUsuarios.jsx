@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
-import { Trash2 } from "lucide-react";
+import { Trash2, UserCheck, UserX } from "lucide-react";
 import AppLayout from "../components/AppLayout";
 import Campo from "../components/Campo";
 import Modal from "../components/Modal";
 import { useAuth } from "../context/AuthContext";
-import { PERFIS, excluirUsuario, listarUsuarios, rotuloPerfil } from "../services/usuarios";
+import { PERFIS, atualizarUsuario, excluirUsuario, listarUsuarios, rotuloPerfil } from "../services/usuarios";
 import { maskCpf, maskPhone } from "../utils/registration";
 import { mensagemDeErro } from "../utils/erros";
 
-// Gestão de usuários pelo administrador (RF001): pesquisa e exclusão definitiva.
+// Gestão de usuários pelo administrador (RF001, RN005): pesquisa, mudança de
+// perfil, desativação e reativação de contas e exclusão definitiva.
 // A pesquisa por nome ou e-mail é feita pela API; os filtros de perfil e
 // situação são aplicados aqui, sobre a lista recebida.
 export default function AdminUsuarios() {
@@ -21,6 +22,10 @@ export default function AdminUsuarios() {
   const [excluindo, setExcluindo] = useState(null);
   const [erroExclusao, setErroExclusao] = useState("");
   const [enviando, setEnviando] = useState(false);
+  // Mudança pendente de confirmação: { usuario, dados: { perfil } | { ativo } }
+  const [mudanca, setMudanca] = useState(null);
+  const [erroMudanca, setErroMudanca] = useState("");
+  const [aviso, setAviso] = useState("");
 
   const carregar = useCallback(
     (signal) =>
@@ -63,6 +68,34 @@ export default function AdminUsuarios() {
     }
   };
 
+  const fecharMudanca = useCallback(() => {
+    setMudanca(null);
+    setErroMudanca("");
+  }, []);
+
+  const aplicarMudanca = async () => {
+    setEnviando(true);
+    try {
+      const atualizado = await atualizarUsuario(mudanca.usuario.id, mudanca.dados);
+      setUsuarios((atuais) => atuais?.map((item) => (item.id === atualizado.id ? atualizado : item)));
+      setAviso(
+        "perfil" in mudanca.dados
+          ? `${atualizado.nome} agora é ${rotuloPerfil(atualizado.perfil).toLowerCase()}.`
+          : `Conta de ${atualizado.nome} ${atualizado.ativo ? "reativada" : "desativada"}.`,
+      );
+      fecharMudanca();
+    } catch (error) {
+      setErroMudanca(mensagemDeErro(error, "Não foi possível salvar a alteração."));
+    } finally {
+      setEnviando(false);
+    }
+  };
+
+  const pedir = (usuario, dados) => {
+    setAviso("");
+    setMudanca({ usuario, dados });
+  };
+
   const visiveis = usuarios?.filter(
     (usuario) =>
       (!perfil || usuario.perfil === perfil) &&
@@ -94,6 +127,7 @@ export default function AdminUsuarios() {
       </div>
 
       <p className="app-message" role="alert">{erro}</p>
+      <p className="app-message is-success" role="status">{aviso}</p>
       {usuarios === null && !erro && <p className="app-count">Carregando…</p>}
       {visiveis?.length === 0 && (
         <div className="app-empty"><strong>Nenhum usuário encontrado.</strong></div>
@@ -127,7 +161,22 @@ export default function AdminUsuarios() {
                       </td>
                       <td style={{ whiteSpace: "nowrap" }}>{maskCpf(usuario.cpf) || "—"}</td>
                       <td style={{ whiteSpace: "nowrap" }}>{maskPhone(usuario.telefone) || "—"}</td>
-                      <td>{rotuloPerfil(usuario.perfil)}</td>
+                      <td>
+                        {eu ? (
+                          rotuloPerfil(usuario.perfil)
+                        ) : (
+                          <select
+                            className="app-inline-select"
+                            aria-label={`Perfil de ${usuario.nome}`}
+                            value={usuario.perfil}
+                            onChange={(event) => pedir(usuario, { perfil: event.target.value })}
+                          >
+                            {PERFIS.map((opcao) => (
+                              <option key={opcao.valor} value={opcao.valor}>{opcao.rotulo}</option>
+                            ))}
+                          </select>
+                        )}
+                      </td>
                       <td>
                         <span className={`app-chip ${usuario.ativo ? "is-on" : "is-off"}`}>
                           {usuario.ativo ? "Ativa" : "Desativada"}
@@ -135,6 +184,17 @@ export default function AdminUsuarios() {
                       </td>
                       <td>
                         <div className="app-row-actions">
+                          {!eu && (
+                            <button
+                              type="button"
+                              className="app-icon-button"
+                              aria-label={`${usuario.ativo ? "Desativar" : "Reativar"} a conta de ${usuario.nome}`}
+                              title={usuario.ativo ? "Desativar conta" : "Reativar conta"}
+                              onClick={() => pedir(usuario, { ativo: !usuario.ativo })}
+                            >
+                              {usuario.ativo ? <UserX size={16} aria-hidden="true" /> : <UserCheck size={16} aria-hidden="true" />}
+                            </button>
+                          )}
                           {!eu && (
                             <button type="button" className="app-icon-button is-danger" aria-label={`Excluir ${usuario.nome}`} title="Excluir" onClick={() => setExcluindo(usuario)}>
                               <Trash2 size={16} aria-hidden="true" />
@@ -149,6 +209,37 @@ export default function AdminUsuarios() {
             </table>
           </div>
         </>
+      )}
+
+      {mudanca && (
+        <Modal titulo={"perfil" in mudanca.dados ? "Mudar perfil" : mudanca.dados.ativo ? "Reativar conta" : "Desativar conta"} estreito onClose={fecharMudanca}>
+          <p>
+            {"perfil" in mudanca.dados ? (
+              <>
+                Mudar o perfil de <strong>{mudanca.usuario.nome}</strong> de{" "}
+                {rotuloPerfil(mudanca.usuario.perfil).toLowerCase()} para{" "}
+                <strong>{rotuloPerfil(mudanca.dados.perfil).toLowerCase()}</strong>?
+                {mudanca.dados.perfil === "ADMINISTRADOR" && " Essa pessoa poderá gerenciar o acervo e os usuários."}
+              </>
+            ) : mudanca.dados.ativo ? (
+              <>Reativar a conta de <strong>{mudanca.usuario.nome}</strong>? Essa pessoa volta a entrar na biblioteca.</>
+            ) : (
+              <>Desativar a conta de <strong>{mudanca.usuario.nome}</strong>? Essa pessoa não conseguirá entrar até a conta ser reativada.</>
+            )}
+          </p>
+          <p className="app-message" role="alert">{erroMudanca}</p>
+          <div className="app-form-actions">
+            <button type="button" className="app-button app-button-ghost" onClick={fecharMudanca}>Cancelar</button>
+            <button
+              type="button"
+              className={`app-button${mudanca.dados.ativo === false ? " app-button-danger" : ""}`}
+              disabled={enviando}
+              onClick={aplicarMudanca}
+            >
+              {enviando ? "Salvando…" : "Confirmar"}
+            </button>
+          </div>
+        </Modal>
       )}
 
       {excluindo && (

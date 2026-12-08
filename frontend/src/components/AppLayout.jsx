@@ -1,11 +1,12 @@
-import { Link, NavLink } from "react-router-dom";
-import { BookOpen, Library, LogOut, User, Users } from "lucide-react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { ChartColumn, Heart, House, Library, LogOut, Settings2, User, Users } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import "../style/app.css";
 
 // Estrutura das telas internas: cabeçalho com navegação por perfil e conteúdo.
 export default function AppLayout({ children }) {
   const { user, logout } = useAuth();
+  const { pathname } = useLocation();
   const admin = user.perfil === "ADMINISTRADOR";
   const link = ({ isActive }) => `app-nav-link${isActive ? " is-active" : ""}`;
 
@@ -18,14 +19,26 @@ export default function AppLayout({ children }) {
 
         <nav className="app-nav" aria-label="Navegação principal">
           <NavLink to="/biblioteca" end className={link}>
-            <BookOpen size={17} aria-hidden="true" />
+            <House size={17} aria-hidden="true" />
             Início
+          </NavLink>
+          <NavLink to="/acervo" className={({ isActive }) => link({ isActive: isActive || pathname.startsWith("/livros/") })}>
+            <Library size={17} aria-hidden="true" />
+            Acervo
+          </NavLink>
+          <NavLink to="/favoritos" className={link}>
+            <Heart size={17} aria-hidden="true" />
+            Favoritos
           </NavLink>
           {admin && (
             <>
+              <NavLink to="/admin/painel" className={link}>
+                <ChartColumn size={17} aria-hidden="true" />
+                Painel
+              </NavLink>
               <NavLink to="/admin/livros" className={link}>
-                <Library size={17} aria-hidden="true" />
-                Acervo
+                <Settings2 size={17} aria-hidden="true" />
+                Gerenciar acervo
               </NavLink>
               <NavLink to="/admin/usuarios" className={link}>
                 <Users size={17} aria-hidden="true" />

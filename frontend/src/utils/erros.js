@@ -17,7 +17,9 @@ export function mensagemDeErro(error, padrao = "Não foi possível concluir a op
     if (campo === "email") return "Informe um e-mail válido.";
     return campo ? `Confira o campo "${campo}".` : "Confira os dados informados.";
   }
+  if (error.response.status === 401) return "Sua sessão expirou. Entre novamente.";
   if (error.response.status === 403) return "Você não tem permissão para esta ação.";
+  if (error.response.status === 404) return "Não encontrado. Ele pode ter sido removido.";
   if (error.response.status === 413) return "O arquivo deve ter no máximo 50 MB.";
   return padrao;
 }

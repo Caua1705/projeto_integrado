@@ -94,6 +94,8 @@ export function registrationError(error) {
       fields.email = "Este e-mail já está cadastrado.";
     else if (duplicate && (/cpf/.test(text) || field === "cpf"))
       fields.cpf = "Este CPF já está cadastrado.";
+    else if (/cpf/.test(text) && /invalid/.test(text))
+      fields.cpf = "Informe um CPF válido.";
     else if (registrationFields.includes(field) && field !== "confirmacao") {
       fields[field] =
         item.type === "missing"

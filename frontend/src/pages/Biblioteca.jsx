@@ -3,8 +3,7 @@ import AppLayout from "../components/AppLayout";
 import { useAuth } from "../context/AuthContext";
 import { rotuloPerfil } from "../services/usuarios";
 
-// Página inicial da área logada. A consulta ao acervo, os favoritos e o
-// download dos livros entram nas próximas entregas.
+// Página inicial da área logada: atalhos para o acervo, os favoritos e a conta.
 export default function Biblioteca() {
   const { user } = useAuth();
   const admin = user.perfil === "ADMINISTRADOR";
@@ -24,11 +23,31 @@ export default function Biblioteca() {
 
         <section className="app-card">
           <h2>Acervo</h2>
-          <p>A consulta de livros, os favoritos e o download serão disponibilizados nas próximas entregas.</p>
-          {admin && (
-            <Link to="/admin/livros" className="app-button">Cadastrar livros no acervo</Link>
-          )}
+          <p>Busque livros por título, autor ou área de conhecimento e baixe o PDF.</p>
+          <Link to="/acervo" className="app-button">Explorar o acervo</Link>
         </section>
+
+        <section className="app-card">
+          <h2>Favoritos</h2>
+          <p>Os livros que você marcou com o coração ficam guardados aqui.</p>
+          <Link to="/favoritos" className="app-button app-button-ghost">Ver meus favoritos</Link>
+        </section>
+
+        {admin && (
+          <section className="app-card">
+            <h2>Painel de leitura</h2>
+            <p>Veja os 10 livros mais visualizados e os 10 mais baixados.</p>
+            <Link to="/admin/painel" className="app-button app-button-ghost">Abrir o painel</Link>
+          </section>
+        )}
+
+        {admin && (
+          <section className="app-card">
+            <h2>Gerenciar acervo</h2>
+            <p>Cadastre, edite e exclua livros e emita o relatório do acervo.</p>
+            <Link to="/admin/livros" className="app-button app-button-ghost">Abrir gestão do acervo</Link>
+          </section>
+        )}
 
         <section className="app-card">
           <h2>Minha conta</h2>
@@ -39,7 +58,7 @@ export default function Biblioteca() {
         {admin && (
           <section className="app-card">
             <h2>Usuários</h2>
-            <p>Pesquise e exclua usuários da biblioteca.</p>
+            <p>Pesquise usuários, mude perfis e desative ou reative contas.</p>
             <Link to="/admin/usuarios" className="app-button app-button-ghost">Gerenciar usuários</Link>
           </section>
         )}

@@ -3,11 +3,17 @@ import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import EsqueciSenha from "./pages/EsqueciSenha";
+import RedefinirSenha from "./pages/RedefinirSenha";
 import Home from "./pages/Home";
 import Biblioteca from "./pages/Biblioteca";
+import Acervo from "./pages/Acervo";
+import LivroDetalhe from "./pages/LivroDetalhe";
+import Favoritos from "./pages/Favoritos";
 import MinhaConta from "./pages/MinhaConta";
 import AdminLivros from "./pages/AdminLivros";
 import AdminUsuarios from "./pages/AdminUsuarios";
+import AdminPainel from "./pages/AdminPainel";
 
 export default function App() {
   return (
@@ -17,14 +23,20 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/cadastro" element={<Register />} />
+          <Route path="/esqueci-senha" element={<EsqueciSenha />} />
+          <Route path="/redefinir-senha" element={<RedefinirSenha />} />
           <Route element={<ProtectedRoute profiles={["ALUNO", "PROFESSOR", "ADMINISTRADOR"]} />}>
             <Route path="/biblioteca" element={<Biblioteca />} />
+            <Route path="/acervo" element={<Acervo />} />
+            <Route path="/livros/:id" element={<LivroDetalhe />} />
+            <Route path="/favoritos" element={<Favoritos />} />
             <Route path="/conta" element={<MinhaConta />} />
           </Route>
           <Route element={<ProtectedRoute profiles={["ADMINISTRADOR"]} />}>
             <Route path="/admin" element={<Navigate to="/admin/livros" replace />} />
             <Route path="/admin/livros" element={<AdminLivros />} />
             <Route path="/admin/usuarios" element={<AdminUsuarios />} />
+            <Route path="/admin/painel" element={<AdminPainel />} />
           </Route>
           <Route path="*" element={<Home />} />
         </Routes>

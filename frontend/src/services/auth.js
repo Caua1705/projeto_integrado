@@ -29,3 +29,18 @@ export async function registerStudent(values, signal) {
 
   return api.post("/auth/registrar", payload, { signal });
 }
+
+// ---------- Recuperação de senha (RF011) ----------
+
+// A API responde sempre do mesmo jeito, exista ou não a conta, para não revelar
+// quais e-mails estão cadastrados. Ela envia o link com o token por e-mail.
+export async function solicitarRecuperacao(email, signal) {
+  const response = await api.post("/auth/esqueci-senha", { email: email.trim() }, { signal });
+  return response.data;
+}
+
+// O token vem no link do e-mail (/redefinir-senha?token=...).
+export async function redefinirSenha({ token, senha }, signal) {
+  const response = await api.post("/auth/redefinir-senha", { token, nova_senha: senha }, { signal });
+  return response.data;
+}
