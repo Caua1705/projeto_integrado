@@ -5,12 +5,12 @@ import Campo from "./Campo";
 import Modal from "./Modal";
 import { LICENCAS, atualizarLivro, camposAlterados, excluirLivro } from "../services/livros";
 import { mensagemDeErro } from "../utils/erros";
-import livroArcosVermelho from "../assets/livro-arcos-vermelho.png";
-import livroFolhasVerde from "../assets/livro-folhas-verde.png";
-import livroGeometricoAzul from "../assets/livro-geometrico-azul.png";
-import livroTipografiaBege from "../assets/livro-tipografia-bege.png";
-import livroOndasTurquesa from "../assets/livro-ondas-turquesa.png";
-import livroVerdeLaranjaTopo from "../assets/livro-verde-laranja-topo.png";
+import livroArcosVermelho from "../assets/livro-arcos-vermelho.webp";
+import livroFolhasVerde from "../assets/livro-folhas-verde.webp";
+import livroGeometricoAzul from "../assets/livro-geometrico-azul.webp";
+import livroTipografiaBege from "../assets/livro-tipografia-bege.webp";
+import livroOndasTurquesa from "../assets/livro-ondas-turquesa.webp";
+import livroVerdeLaranjaTopo from "../assets/livro-verde-laranja-topo.webp";
 
 const CAPAS = [
   livroTipografiaBege,
@@ -84,15 +84,17 @@ const paraFormulario = (livro) => ({
 });
 
 // Campo de licença (RN006), usado no cadastro e na edição.
-export function CampoLicenca({ value, onChange }) {
+// Na edição é opcional: a API ainda não devolve a licença, então o campo vem
+// vazio, e vazio significa "não alterar".
+export function CampoLicenca({ value, onChange, opcional = false }) {
   return (
     <Campo
       rotulo="Licença"
       largo
-      required
+      required={!opcional}
       value={value}
       onChange={onChange}
-      opcoes={[{ valor: "", rotulo: "Selecione a licença do livro" }, ...LICENCAS]}
+      opcoes={[{ valor: "", rotulo: opcional ? "Manter como está" : "Selecione a licença do livro" }, ...LICENCAS]}
       dica="Só podem entrar no acervo obras em domínio público ou com licença que permita a distribuição."
     />
   );
@@ -144,7 +146,7 @@ export function EditarLivroModal({ livro, onClose, onSalvo }) {
           <Campo rotulo="Área de conhecimento" required value={valores.area_conhecimento} onChange={mudar("area_conhecimento")} />
           <Campo rotulo="Editora" required value={valores.editora} onChange={mudar("editora")} />
           <Campo rotulo="Ano de publicação" required type="number" min="1" max={new Date().getFullYear()} value={valores.ano_publicacao} onChange={mudar("ano_publicacao")} />
-          <CampoLicenca value={valores.licenca} onChange={mudar("licenca")} />
+          <CampoLicenca opcional value={valores.licenca} onChange={mudar("licenca")} />
         </div>
         <p className="app-message" role="alert">{erro}</p>
         <div className="app-form-actions">

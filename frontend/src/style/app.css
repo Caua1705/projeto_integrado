@@ -316,15 +316,16 @@
 }
 .livro-card p { margin: 0; color: var(--home-muted); font-size: 0.82rem; overflow-wrap: anywhere; }
 
+/* A imagem fica fora do fluxo: a proporção dela não altera a altura da capa,
+   e todos os cartões da linha ficam alinhados. */
 .livro-capa {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 4 / 3;
-  padding: 18px;
+  --capa-margem: 18px;
+  position: relative;
+  flex: none;
+  aspect-ratio: 1;
   background: radial-gradient(ellipse at 50% 30%, rgb(212 184 150 / 10%), transparent 70%), var(--home-elevated);
 }
-.livro-capa img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 14px 18px rgb(0 0 0 / 50%)); }
+.livro-capa img { position: absolute; inset: var(--capa-margem); width: calc(100% - 2 * var(--capa-margem)); height: calc(100% - 2 * var(--capa-margem)); object-fit: contain; filter: drop-shadow(0 14px 18px rgb(0 0 0 / 50%)); }
 
 .livro-fav {
   position: absolute;
@@ -365,7 +366,7 @@
   gap: clamp(24px, 5vw, 56px);
   align-items: start;
 }
-.livro-capa-grande { aspect-ratio: 3 / 4; border: 1px solid rgb(212 184 150 / 16%); border-radius: 20px; padding: 28px; }
+.livro-capa-grande { aspect-ratio: 3 / 4; border: 1px solid rgb(212 184 150 / 16%); border-radius: 20px; --capa-margem: 28px; }
 .livro-card { --r: 18px; }
 .livro-card .livro-capa { border-radius: calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0; }
 

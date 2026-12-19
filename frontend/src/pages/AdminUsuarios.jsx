@@ -7,6 +7,7 @@ import { useAuth } from "../context/AuthContext";
 import { PERFIS, atualizarUsuario, excluirUsuario, listarUsuarios, rotuloPerfil } from "../services/usuarios";
 import { maskCpf, maskPhone } from "../utils/registration";
 import { mensagemDeErro } from "../utils/erros";
+import { recursos } from "../utils/recursos";
 
 // Gestão de usuários pelo administrador (RF001, RN005): pesquisa, mudança de
 // perfil, desativação e reativação de contas e exclusão definitiva.
@@ -162,7 +163,7 @@ export default function AdminUsuarios() {
                       <td style={{ whiteSpace: "nowrap" }}>{maskCpf(usuario.cpf) || "—"}</td>
                       <td style={{ whiteSpace: "nowrap" }}>{maskPhone(usuario.telefone) || "—"}</td>
                       <td>
-                        {eu ? (
+                        {eu || !recursos.usuarios ? (
                           rotuloPerfil(usuario.perfil)
                         ) : (
                           <select
@@ -184,7 +185,7 @@ export default function AdminUsuarios() {
                       </td>
                       <td>
                         <div className="app-row-actions">
-                          {!eu && (
+                          {!eu && recursos.usuarios && (
                             <button
                               type="button"
                               className="app-icon-button"

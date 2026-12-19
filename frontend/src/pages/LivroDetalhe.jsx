@@ -7,6 +7,7 @@ import { useAuth } from "../context/AuthContext";
 import useFavoritos from "../hooks/useFavoritos";
 import { baixarLivro, buscarLivro, rotuloLicenca } from "../services/livros";
 import { mensagemDeErro } from "../utils/erros";
+import { montarTitulo } from "../utils/titulos";
 
 // Página do livro (RF003, RF004, RF005): dados, favoritar e baixar o PDF.
 // O administrador também edita e exclui o livro por aqui.
@@ -38,6 +39,11 @@ export default function LivroDetalhe() {
       });
     return () => controller.abort();
   }, [id]);
+
+  useEffect(() => {
+    if (livro) document.title = montarTitulo(livro.titulo);
+    else if (naoEncontrado) document.title = montarTitulo("Livro não encontrado");
+  }, [livro, naoEncontrado]);
 
   const baixar = async () => {
     setBaixando(true);

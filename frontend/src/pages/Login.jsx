@@ -4,6 +4,7 @@ import { ArrowRight, Eye, EyeOff, BookOpen, LoaderCircle } from "lucide-react";
 import AuthLayout from "../components/AuthLayout";
 import { useAuth } from "../context/AuthContext";
 import { authErrorMessage, loginDestination } from "../utils/auth.js";
+import { recursos } from "../utils/recursos";
 import "../style/login.css";
 
 export default function Login() {
@@ -99,7 +100,7 @@ export default function Login() {
           <div className="login-field">
             <div className="login-field-heading">
               <label htmlFor="login-password">Senha</label>
-              <Link to="/esqueci-senha" className="login-forgot">Esqueci minha senha</Link>
+              {recursos.recuperacao && <Link to="/esqueci-senha" className="login-forgot">Esqueci minha senha</Link>}
             </div>
 
             <div className="login-password-wrapper">

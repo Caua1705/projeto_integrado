@@ -7,6 +7,10 @@ export function mensagemDeErro(error, padrao = "Não foi possível concluir a op
       : "Não foi possível conectar ao servidor. Confira sua conexão e tente novamente.";
   }
   const detail = error.response.data?.detail;
+  // Rota que o servidor ainda não tem: o FastAPI responde em inglês
+  if (detail === "Not Found" || detail === "Method Not Allowed" || error.response.status === 405) {
+    return "Este recurso ainda não está disponível no servidor.";
+  }
   if (typeof detail === "string" && detail) return detail;
   // Erros de validação: as mensagens escritas pela API vêm com o prefixo
   // "Value error"; as automáticas vêm em inglês e são trocadas por uma genérica.

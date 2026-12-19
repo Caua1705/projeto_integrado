@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import AppLayout from "../components/AppLayout";
 import { useAuth } from "../context/AuthContext";
 import { rotuloPerfil } from "../services/usuarios";
+import { recursos } from "../utils/recursos";
 
 // Página inicial da área logada: atalhos para o acervo, os favoritos e a conta.
 export default function Biblioteca() {
@@ -33,7 +34,7 @@ export default function Biblioteca() {
           <Link to="/favoritos" className="app-button app-button-ghost">Ver meus favoritos</Link>
         </section>
 
-        {admin && (
+        {admin && recursos.painel && (
           <section className="app-card">
             <h2>Painel de leitura</h2>
             <p>Veja os 10 livros mais visualizados e os 10 mais baixados.</p>
@@ -58,7 +59,7 @@ export default function Biblioteca() {
         {admin && (
           <section className="app-card">
             <h2>Usuários</h2>
-            <p>Pesquise usuários, mude perfis e desative ou reative contas.</p>
+            <p>{recursos.usuarios ? "Pesquise usuários, mude perfis e desative ou reative contas." : "Pesquise e exclua usuários cadastrados."}</p>
             <Link to="/admin/usuarios" className="app-button app-button-ghost">Gerenciar usuários</Link>
           </section>
         )}

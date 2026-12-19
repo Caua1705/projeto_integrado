@@ -1,6 +1,7 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ChartColumn, Heart, House, Library, LogOut, Settings2, User, Users } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { recursos } from "../utils/recursos";
 import "../style/app.css";
 
 // Estrutura das telas internas: cabeçalho com navegação por perfil e conteúdo.
@@ -32,10 +33,12 @@ export default function AppLayout({ children }) {
           </NavLink>
           {admin && (
             <>
-              <NavLink to="/admin/painel" className={link}>
-                <ChartColumn size={17} aria-hidden="true" />
-                Painel
-              </NavLink>
+              {recursos.painel && (
+                <NavLink to="/admin/painel" className={link}>
+                  <ChartColumn size={17} aria-hidden="true" />
+                  Painel
+                </NavLink>
+              )}
               <NavLink to="/admin/livros" className={link}>
                 <Settings2 size={17} aria-hidden="true" />
                 Gerenciar acervo

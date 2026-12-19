@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 
-import livroArcosVermelho from "../assets/livro-arcos-vermelho.png";
-import livroFolhasVerde from "../assets/livro-folhas-verde.png";
-import livroGeometricoAzul from "../assets/livro-geometrico-azul.png";
-import livroTipografiaBege from "../assets/livro-tipografia-bege.png";
-import livroOndasTurquesa from "../assets/livro-ondas-turquesa.png";
-import livroVerdeLaranjaTopo from "../assets/livro-verde-laranja-topo.png";
+import livroArcosVermelho from "../assets/livro-arcos-vermelho.webp";
+import livroFolhasVerde from "../assets/livro-folhas-verde.webp";
+import livroGeometricoAzul from "../assets/livro-geometrico-azul.webp";
+import livroTipografiaBege from "../assets/livro-tipografia-bege.webp";
+import livroOndasTurquesa from "../assets/livro-ondas-turquesa.webp";
+import livroVerdeLaranjaTopo from "../assets/livro-verde-laranja-topo.webp";
 
 const fallbackImages = [
   { src: livroArcosVermelho },
