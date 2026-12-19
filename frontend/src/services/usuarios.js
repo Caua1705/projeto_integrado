@@ -59,3 +59,10 @@ export async function listarUsuarios(texto = "", signal) {
 export async function excluirUsuario(id) {
   await api.delete(`/usuarios/${id}`);
 }
+
+// Reativar ou desativar a conta e mudar o perfil de outro usuário (RN005).
+// Só vão os campos enviados: { ativo } e/ou { perfil }.
+export async function atualizarUsuario(id, dados) {
+  const response = await api.put(`/usuarios/${id}`, dados);
+  return response.data;
+}

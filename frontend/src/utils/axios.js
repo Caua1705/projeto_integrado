@@ -7,7 +7,7 @@ const api = axios.create({
 });
 
 const isPublicAuth = (url = "") =>
-  /^\/?auth\/(login|registrar)\/?(?:\?|$)/.test(url);
+  /^\/?auth\/(login|registrar|esqueci-senha|redefinir-senha)\/?(?:\?|$)/.test(url);
 api.interceptors.request.use((config) => {
   const token = tokenStore.get();
   if (!isPublicAuth(config.url) && token) {

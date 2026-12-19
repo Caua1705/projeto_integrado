@@ -4,6 +4,7 @@ import { ArrowRight, Eye, EyeOff, BookOpen, LoaderCircle } from "lucide-react";
 import AuthLayout from "../components/AuthLayout";
 import { useAuth } from "../context/AuthContext";
 import { authErrorMessage, loginDestination } from "../utils/auth.js";
+import { recursos } from "../utils/recursos";
 import "../style/login.css";
 
 export default function Login() {
@@ -72,6 +73,9 @@ export default function Login() {
         {location.state?.registrationComplete && (
           <p className="login-notice" role="status">Cadastro concluído. Entre com seu e-mail e senha.</p>
         )}
+        {location.state?.senhaRedefinida && (
+          <p className="login-notice" role="status">Senha redefinida. Entre com seu e-mail e a senha nova.</p>
+        )}
         {location.state?.sessionExpired && <p className="login-notice" role="status">Sua sessão terminou. Entre novamente.</p>}
         <form onSubmit={handleSubmit} className="login-form" aria-busy={submitting}>
           <div className="login-field">
@@ -96,7 +100,7 @@ export default function Login() {
           <div className="login-field">
             <div className="login-field-heading">
               <label htmlFor="login-password">Senha</label>
-
+              {recursos.recuperacao && <Link to="/esqueci-senha" className="login-forgot">Esqueci minha senha</Link>}
             </div>
 
             <div className="login-password-wrapper">

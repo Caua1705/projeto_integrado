@@ -4,12 +4,12 @@ import RoundCarousel from "../components/RoundCarousel";
 import DitherReveal from "../components/DitherReveal";
 import "../style/home.css";
 
-import livroArcosVermelho from "../assets/livro-arcos-vermelho.png";
-import livroFolhasVerde from "../assets/livro-folhas-verde.png";
-import livroGeometricoAzul from "../assets/livro-geometrico-azul.png";
-import livroTipografiaBege from "../assets/livro-tipografia-bege.png";
-import livroOndasTurquesa from "../assets/livro-ondas-turquesa.png";
-import livroVerdeLaranjaTopo from "../assets/livro-verde-laranja-topo.png";
+import livroArcosVermelho from "../assets/livro-arcos-vermelho.webp";
+import livroFolhasVerde from "../assets/livro-folhas-verde.webp";
+import livroGeometricoAzul from "../assets/livro-geometrico-azul.webp";
+import livroTipografiaBege from "../assets/livro-tipografia-bege.webp";
+import livroOndasTurquesa from "../assets/livro-ondas-turquesa.webp";
+import livroVerdeLaranjaTopo from "../assets/livro-verde-laranja-topo.webp";
 
 const carouselImages = [
   { src: livroArcosVermelho },
@@ -101,7 +101,7 @@ export default function Home() {
           <div className="home-content relative z-10 mx-auto w-full">
             <div className="hero-content">
               <h1 className="hero-headline animate-fade-in max-w-5xl font-normal tracking-tighter">
-                Curate your <em>mental library.</em>
+                Cultive sua <em>biblioteca mental.</em>
               </h1>
 
               <p className="hero-description animate-fade-in">

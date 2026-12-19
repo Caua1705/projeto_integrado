@@ -585,3 +585,15 @@
   .login-back-link::after { transition: none; }
 }
 
+
+/* Recuperação de senha */
+.login-forgot {
+  color: var(--home-primary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: color 300ms ease;
+}
+.login-forgot:is(:hover, :focus-visible) { color: var(--home-glow); }
+a.login-submit { color: var(--home-background); text-decoration: none; }
+.login-card .login-notice + .login-submit { margin-top: 0; }
+.login-voltar { margin-top: 24px; }
