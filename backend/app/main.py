@@ -9,6 +9,7 @@ from app.models.livro import Livro
 from app.models.registro_acesso import RegistroAcesso
 from app.models.usuario import Usuario
 from app.routers.auth import router as auth_router
+from app.routers.estatistica import router as estatistica_router
 from app.routers.favorito import router as favorito_router
 from app.routers.livro import router as livro_router
 from app.routers.relatorio import router as relatorio_router
@@ -35,6 +36,7 @@ app.include_router(auth_router)
 app.include_router(livro_router)
 app.include_router(favorito_router)
 app.include_router(relatorio_router)
+app.include_router(estatistica_router)
 
 
 @app.get("/health")

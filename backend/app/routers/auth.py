@@ -7,13 +7,21 @@ from app.models.usuario import Perfil, Usuario
 from app.repositories import usuario as usuario_repositorio
 from app.schemas.usuario import (
     DesativarConta,
+    EsqueciSenhaEntrada,
     LoginEntrada,
+    RedefinirSenhaEntrada,
     TokenResposta,
     UsuarioAtualizar,
     UsuarioCriar,
     UsuarioResposta,
 )
-from app.seguranca import conferir_senha, criar_token, gerar_hash
+from app.seguranca import (
+    conferir_senha,
+    criar_token,
+    criar_token_recuperacao,
+    gerar_hash,
+    ler_token_recuperacao,
+)
 
 router = APIRouter()
 
@@ -38,6 +46,26 @@ def login(dados: LoginEntrada, db: Session = Depends(get_db)):
     if not usuario or not conferir_senha(dados.senha, usuario.senha_hash):
         raise HTTPException(status_code=401, detail="Email ou senha inválidos")
     return {"access_token": criar_token(usuario.id)}
+
+
+@router.post("/auth/esqueci-senha")
+def esqueci_senha(dados: EsqueciSenhaEntrada, db: Session = Depends(get_db)):
+    usuario = usuario_repositorio.buscar_por_email(db, dados.email)
+    if not usuario:
+        raise HTTPException(status_code=404, detail="Usuário não encontrado")
+    return {"token_recuperacao": criar_token_recuperacao(usuario.id)}
+
+
+@router.post("/auth/redefinir-senha")
+def redefinir_senha(dados: RedefinirSenhaEntrada, db: Session = Depends(get_db)):
+    usuario_id = ler_token_recuperacao(dados.token)
+    if usuario_id is None:
+        raise HTTPException(status_code=400, detail="Token inválido ou expirado")
+    usuario = usuario_repositorio.buscar_por_id(db, usuario_id)
+    if not usuario:
+        raise HTTPException(status_code=404, detail="Usuário não encontrado")
+    usuario_repositorio.atualizar(db, usuario, {"senha_hash": gerar_hash(dados.senha_nova)})
+    return {"detail": "Senha redefinida com sucesso"}
 
 
 @router.get("/usuarios/eu", response_model=UsuarioResposta)

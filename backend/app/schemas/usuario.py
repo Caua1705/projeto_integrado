@@ -41,3 +41,12 @@ class UsuarioAtualizar(BaseModel):
 
 class DesativarConta(BaseModel):
     senha: str
+
+
+class EsqueciSenhaEntrada(BaseModel):
+    email: EmailStr
+
+
+class RedefinirSenhaEntrada(BaseModel):
+    token: str
+    senha_nova: str
